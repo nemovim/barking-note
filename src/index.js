@@ -9,6 +9,10 @@ const app = express();
 app.use(express.json());
 app.use(express.static('./client/public'));
 
+import cors from 'cors';
+
+app.use(cors());
+
 import mongoose from 'mongoose';
 
 mongoose.connect(MONGO_URI).then(() => {

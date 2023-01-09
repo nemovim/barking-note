@@ -35,7 +35,7 @@ export default {
 
         if (!mainThread) {
             // res.status(404).end();
-            res.send('그런 쓰레드는 존재하지 않는다!');
+            res.send({_id: 123, content: '그런 쓰레드는 존재하지 않는다!'});
         } else {
             const parentThread = await readParentThread(mainThread.parentId);
 
@@ -50,6 +50,10 @@ export default {
     },
     writeNewThread: async (req, res) => {
         const threadData = req.body;
+
+        console.log('[Thread]');
+        console.log(threadData);
+        console.log('--------');
 
         await writeThread(threadData);
 
