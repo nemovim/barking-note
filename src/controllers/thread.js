@@ -1,39 +1,39 @@
 import Thread from '../models/thread.js';
 
-async function loadThread(threadId) {
+async function readThread(threadId) {
     const threadData = await Thread.findById(threadId);
     return threadData;
 }
 
-async function loadMainThread(mainId) {
-    return await loadThread(mainId);
+async function readMainThread(mainId) {
+    return await readThread(mainId);
 }
 
-async function loadParentThread(parentId) {
-    return await loadThread(parentId);
+async function readParentThread(parentId) {
+    return await readThread(parentId);
 }
 
-async function loadChildThreads(childIdList) {
+async function readChildThreads(childIdList) {
     const threadDataList = [];
     for (let childId of childIdList) {
-        threadDataList.push(await loadThread(childId));
+        threadDataList.push(await readThread(childId));
     }
     return threadDataList;
 }
 
 export default {
-    loadAllThreads: async (req, res) => {
+    readAllThreads: async (req, res) => {
         const threadId = req.params.id;
 
-        const mainThread = await loadMainThread(threadId);
+        const mainThread = await readMainThread(threadId);
 
         if (!mainThread) {
             // res.status(404).end();
             res.send('그런 쓰레드는 존재하지 않는다!');
         } else {
-            const parentThread = await loadParentThread(mainThread.parentId);
+            const parentThread = await readParentThread(mainThread.parentId);
 
-            const childThreads = await loadChildThreads(mainThread.childIdList);
+            const childThreads = await readChildThreads(mainThread.childIdList);
 
             res.send({
                 main: mainThread,

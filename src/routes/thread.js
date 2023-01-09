@@ -3,6 +3,6 @@ import threadController from '../controllers/thread.js';
 
 const router = express.Router();
 
-router.get('/load/:id', threadController.loadAllThreads);
+router.get('/read/:id', threadController.readAllThreads);
 
 export default router;
