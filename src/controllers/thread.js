@@ -1,5 +1,11 @@
 import Thread from '../models/thread.js';
 
+async function writeThread(threadData) {
+    const thread = new Thread(threadData);
+    await thread.save();
+    return;
+}
+
 async function readThread(threadId) {
     const threadData = await Thread.findById(threadId);
     return threadData;
@@ -42,4 +48,11 @@ export default {
             });
         }
     },
+    writeNewThread: async (req, res) => {
+        const threadData = req.body;
+
+        await writeThread(threadData);
+
+        res.end();
+    }
 };

@@ -5,4 +5,6 @@ const router = express.Router();
 
 router.get('/read/:id', threadController.readAllThreads);
 
+router.post('/write', threadController.writeNewThread);
+
 export default router;
