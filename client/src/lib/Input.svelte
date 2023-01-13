@@ -1,4 +1,6 @@
 <script>
+    export let parentId = null;
+
     async function submit() {
         await fetch('http://localhost:2022/thread/write', {
             method: 'POST',
@@ -7,6 +9,7 @@
             },
             body: JSON.stringify({
                 content: document.getElementById('content').value,
+                parentId: parentId,
             }),
         });
     }

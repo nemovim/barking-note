@@ -20,6 +20,7 @@ mongoose.connect(MONGO_URI).then(() => {
 });
 
 import threadRouter from './routes/thread.js';
+
 app.use('/thread', threadRouter);
 
 app.listen(PORT, () => {

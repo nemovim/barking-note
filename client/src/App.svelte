@@ -1,19 +1,42 @@
 <script>
     import Thread from './lib/Thread.svelte';
-    let threadData = {_id: 11111111, content: 'hey'};
-    fetch('http://localhost:2022/thread/read/012345678901234567890123')
-        .then((res) => res.json())
-        .then((data) => {
-            threadData = data;
-            console.log(data);
-        });
+    export let mainThread;
+    export let parentThread;
+    export let childThreads;
+    // export let mainThread = { _id: 11111111, content: 'main' };
+    // export let parentThread = { _id: 22222, content: 'parent' };
+    // export let childThreads = [
+    //     { _id: 333, content: 'child1' },
+    //     { _id: 444, content: 'child2' },
+    // ];
+
+    console.log(mainThread);
+    console.log(parentThread);
+    console.log(childThreads);
 
     import Input from './lib/Input.svelte';
+
+    async function moveThread(event) {
+        const threadId = event.detail._id;
+        const res = await fetch('http://localhost:2022/thread/read/'+threadId);
+        const threadObj = await res.json();
+        mainThread = threadObj.mainThread;
+        parentThread = threadObj.parentThread;
+        childThreads = threadObj.childThreads;
+        history.replaceState({}, '', '/thread/'+threadId);
+    }
+
 </script>
 
 <main>
-    <Thread {threadData} />
-    <Input />
+    {#if mainThread._id != '012345678901234567890123'}
+        <Thread threadData={parentThread} on:threadId={moveThread}/>
+    {/if}
+    <Thread threadData={mainThread} on:threadId={moveThread}/>
+    {#each childThreads as childThread}
+        <Thread threadData={childThread} on:threadId={moveThread}/>
+    {/each}
+    <Input parentId={mainThread._id}/>
 </main>
 
 <style>

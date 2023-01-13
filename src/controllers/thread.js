@@ -2,13 +2,22 @@ import Thread from '../models/thread.js';
 
 async function writeThread(threadData) {
     const thread = new Thread(threadData);
-    await thread.save();
-    return;
+    return await thread.save();
+}
+
+async function modifyParentThread(writtenData) {
+    const parentThread = await Thread.findById(writtenData.parentId);
+    parentThread.childIdList.push(writtenData._id);
+    return await parentThread.save();
 }
 
 async function readThread(threadId) {
-    const threadData = await Thread.findById(threadId);
-    return threadData;
+    try {
+        const threadData = await Thread.findById(threadId);
+        return threadData;
+    } catch (err) {
+        return err;
+    }
 }
 
 async function readMainThread(mainId) {
@@ -35,27 +44,28 @@ export default {
 
         if (!mainThread) {
             // res.status(404).end();
-            res.send({_id: 123, content: '그런 쓰레드는 존재하지 않는다!'});
+            res.send({
+                mainThread: {_id: 1, content: 'main1'},
+                parentThread: {_id: 2, content: 'parent2'},
+                childThreads: [{_id: 3, content: 'child3'}, {_id: 4, content: 'child4'}],
+            });
         } else {
             const parentThread = await readParentThread(mainThread.parentId);
 
             const childThreads = await readChildThreads(mainThread.childIdList);
 
             res.send({
-                main: mainThread,
-                parent: parentThread,
-                children: childThreads,
+                mainThread: mainThread,
+                parentThread: parentThread,
+                childThreads: childThreads,
             });
         }
     },
     writeNewThread: async (req, res) => {
         const threadData = req.body;
 
-        console.log('[Thread]');
-        console.log(threadData);
-        console.log('--------');
-
-        await writeThread(threadData);
+        const writtenData = await writeThread(threadData);
+        await modifyParentThread(writtenData);
 
         res.end();
     }
