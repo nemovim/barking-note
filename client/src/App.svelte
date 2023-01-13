@@ -29,15 +29,22 @@
 </script>
 
 <main>
+    <h1>무한 댓글창</h1>
     {#if mainThread._id != '012345678901234567890123'}
-        <Thread threadData={parentThread} on:threadId={moveThread}/>
+        <Thread threadData={parentThread} threadType={'parent'} on:threadId={moveThread}/>
     {/if}
-    <Thread threadData={mainThread} on:threadId={moveThread}/>
+    <Thread threadData={mainThread} threadType={'main'} on:threadId={moveThread}/>
     {#each childThreads as childThread}
-        <Thread threadData={childThread} on:threadId={moveThread}/>
+        <Thread threadData={childThread} threadType={'child'} on:threadId={moveThread}/>
     {/each}
     <Input parentId={mainThread._id}/>
 </main>
 
 <style>
+    h1 {
+        font-weight: bold;
+        font-size: 3rem;
+        margin: 3rem;
+    }
+
 </style>
