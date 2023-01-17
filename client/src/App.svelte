@@ -18,13 +18,23 @@
 
     async function moveThread(event) {
         const threadId = event.detail._id;
+        await loadThread(threadId);
+        history.pushState({}, '', '/thread/'+threadId);
+    }
+
+    async function loadThread(threadId) {
         const res = await fetch('http://localhost:2022/thread/read/'+threadId);
         const threadObj = await res.json();
         mainThread = threadObj.mainThread;
         parentThread = threadObj.parentThread;
         childThreads = threadObj.childThreads;
-        history.replaceState({}, '', '/thread/'+threadId);
     }
+
+    function reload() {
+        loadThread(mainThread._id);
+    }
+
+    const reloadInterval = setInterval(reload, 3000);
 
 </script>
 
@@ -37,7 +47,7 @@
     {#each childThreads as childThread}
         <Thread threadData={childThread} threadType={'child'} on:threadId={moveThread}/>
     {/each}
-    <Input parentId={mainThread._id}/>
+    <Input parentId={mainThread._id} on:submitted={reload}/>
 </main>
 
 <style>

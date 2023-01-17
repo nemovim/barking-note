@@ -12,7 +12,18 @@
                 parentId: parentId,
             }),
         });
+        document.getElementById('content').value = '';
+        submitEvent();
     }
+
+    import { createEventDispatcher } from 'svelte';
+
+    const dispatch = createEventDispatcher();
+
+    function submitEvent() {
+        dispatch('submitted', {});
+    }
+
 </script>
 
 <div class="thread-input">
